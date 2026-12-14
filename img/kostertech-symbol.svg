@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 145 312 330" fill="none">
+  <defs>
+    <linearGradient id="stem" x1="163" y1="156" x2="243" y2="462" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF5DE"/>
+      <stop offset="1" stop-color="#E3EED4"/>
+    </linearGradient>
+    <linearGradient id="top" x1="338" y1="156" x2="375" y2="233" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AEC3B0"/>
+      <stop offset="1" stop-color="#B9D3B2"/>
+    </linearGradient>
+    <linearGradient id="middle" x1="190" y1="306" x2="375" y2="233" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6B9071"/>
+      <stop offset="1" stop-color="#57855A"/>
+    </linearGradient>
+    <linearGradient id="bottom" x1="258" y1="333" x2="409" y2="462" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F2A1D"/>
+      <stop offset=".4" stop-color="#375534"/>
+      <stop offset="1" stop-color="#48734F"/>
+    </linearGradient>
+  </defs>
+  <path d="M163 156H243V230L167 306L243 383V462H163Z" fill="url(#stem)"/>
+  <path d="M246 361L302 306L447 462H338Z" fill="url(#bottom)"/>
+  <path d="M263 233L338 156H450L375 233Z" fill="url(#top)"/>
+  <path d="M190 306L263 233H375L246 361Z" fill="url(#middle)"/>
+</svg>
