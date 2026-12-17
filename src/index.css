@@ -20,6 +20,7 @@ html {
     text-size-adjust: 100%;
 }
 body {
+    overflow-x: clip;
     background: radial-gradient(rgba(190, 200, 210, .05) 1px, transparent 1px) 0 0 / 22px 22px, var(--bg);
     color: var(--cream);
     font-family: Arial, Helvetica, sans-serif;
@@ -136,8 +137,10 @@ nav > a:hover, nav > a.active { color: var(--cream); border-color: var(--accent)
 .about-globe model-viewer:focus-visible { outline: 1px solid var(--sage); outline-offset: 4px; }
 .about-globe-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: var(--text); font-size: 16px; line-height: 1.6; text-align: center; }
 /* HUD-style placeholder while the 3D globe downloads; fades out once it is ready. */
-.globe-loader { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .7s ease, visibility 0s .7s; }
+.globe-loader { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; pointer-events: none; transition: opacity .7s ease, visibility 0s .7s; }
 .globe-loader.is-done { opacity: 0; visibility: hidden; }
+/* Stop spinning once hidden: rotating boxes cost CPU and must never widen the page. */
+.globe-loader.is-done > span { animation: none; }
 .globe-loader-ring, .globe-loader-arc { position: absolute; inset: 7%; border-radius: 50%; }
 .globe-loader-ring { border: 1px dashed rgba(201, 208, 213, .22); background: radial-gradient(circle, rgba(70, 160, 220, .07), transparent 70%); animation: glow-spin 24s linear infinite; }
 .globe-loader-arc { border: 2px solid transparent; border-top-color: rgba(201, 208, 213, .75); border-right-color: rgba(201, 208, 213, .2); animation: glow-spin 1.4s linear infinite; }
@@ -208,8 +211,8 @@ nav > a:hover, nav > a.active { color: var(--cream); border-color: var(--accent)
 }
 @media (max-width: 760px) {
     .navbar {
-        top: 12px;
-        right: 12px;
+        top: 14px;
+        right: 16px;
         left: auto;
         transform: none;
         width: auto;
