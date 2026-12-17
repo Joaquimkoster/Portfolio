@@ -21,7 +21,7 @@ export default function App() {
     <div ref={containerRef}>
       <Navbar t={t} language={language} onLanguageChange={setLanguage} activeSection={activeSection} reducedMotion={reducedMotion} />
       <Hero t={t} />
-      <About t={t} motionEnabled={!reducedMotion} />
+      <About t={t} language={language} motionEnabled={!reducedMotion} />
       <Skills t={t} />
       <Projects t={t} />
       <Footer t={t} />

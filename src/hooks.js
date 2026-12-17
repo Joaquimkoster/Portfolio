@@ -66,7 +66,8 @@ export function useScrollReveal(containerRef, enabled) {
     if (!enabled || !('IntersectionObserver' in window)) return
 
     const root = document.documentElement
-    const elements = containerRef.current.querySelectorAll('.reveal, .fx-wipe')
+    const container = containerRef.current
+    const elements = container.querySelectorAll('.reveal, .fx-wipe')
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return
@@ -77,10 +78,24 @@ export function useScrollReveal(containerRef, enabled) {
 
     root.classList.add('motion')
     elements.forEach((element) => observer.observe(element))
+
+    // Elements that mount later (for example after a hot reload while
+    // developing) are watched too, so they never stay hidden.
+    const selector = '.reveal, .fx-wipe'
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (!(node instanceof Element)) return
+        if (node.matches(selector)) observer.observe(node)
+        node.querySelectorAll(selector).forEach((element) => observer.observe(element))
+      }))
+    })
+    mutations.observe(container, { childList: true, subtree: true })
+
     return () => {
+      mutations.disconnect()
       observer.disconnect()
       root.classList.remove('motion')
-      elements.forEach((element) => element.classList.remove('is-in'))
+      container.querySelectorAll(selector).forEach((element) => element.classList.remove('is-in'))
     }
   }, [containerRef, enabled])
 }

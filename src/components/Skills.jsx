@@ -6,7 +6,6 @@ export default function Skills({ t }) {
       <div className="skills-content">
         <div className="skills-title">
           <h2 id="skills-heading" className="fx-wipe">{t('skills.title')}</h2>
-          <p>{t('skills.description')}</p>
         </div>
         <div className="skills-grid">
           {skillGroups.map((group, index) => (

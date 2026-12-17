@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050607" />
+    <!-- The site has its own PT/EN switch. Browser translation rewrites the
+         text React manages and makes it crash (removeChild error). -->
+    <meta name="google" content="notranslate" />
     <meta name="description" content="Joaquim Köster — HPC, AI, Scientific Computing &amp; Web. Projects, skills, OpenUSD and Digital Twins." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Joaquim Köster</title>
     <!-- Start the portrait download right away, alongside the JavaScript. -->
     <link rel="preload" as="image" href="img/joaquim-koster-running-cutout.webp" fetchpriority="high" />
