@@ -8,10 +8,32 @@
     <title>Joaquim Köster</title>
     <!-- Start the portrait download right away, alongside the JavaScript. -->
     <link rel="preload" as="image" href="img/joaquim-koster-running-cutout.webp" fetchpriority="high" />
+    <!-- Splash shown until React renders; self-contained so it appears before any CSS or JS loads. -->
+    <style>
+      .splash { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, rgba(160, 175, 190, .12), transparent 55%), linear-gradient(125deg, #030404, #0B0E11 65%, #050607); color: #E6EAED; font-family: Arial, Helvetica, sans-serif; }
+      .splash::before { content: ''; position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(rgba(190, 200, 210, .14) 1px, transparent 1px), linear-gradient(90deg, rgba(190, 200, 210, .14) 1px, transparent 1px); background-size: 80px 80px; background-position: center; -webkit-mask-image: radial-gradient(circle at center, #000, transparent 70%); mask-image: radial-gradient(circle at center, #000, transparent 70%); }
+      .splash-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 6vw; animation: splash-in .6s ease-out both; }
+      .splash-name { margin: 0; font-size: clamp(30px, 7vw, 72px); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; text-transform: uppercase; white-space: nowrap; }
+      .splash-line { margin: 0; color: #A3ACB3; font: 500 clamp(11px, 1.6vw, 14px)/1 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace; letter-spacing: .24em; text-transform: uppercase; }
+      .splash-line::after { content: ''; display: inline-block; width: .62em; height: 1.1em; margin-left: .3em; vertical-align: -.2em; background: #E6EAED; animation: splash-blink 1.05s steps(1) infinite; }
+      .splash-bar { position: relative; width: min(220px, 50vw); height: 1px; overflow: hidden; background: rgba(190, 200, 210, .14); }
+      .splash-bar::after { content: ''; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, #C9D0D5, transparent); animation: splash-scan 1.4s ease-in-out infinite; }
+      @keyframes splash-in { from { opacity: 0; transform: translateY(8px); } }
+      @keyframes splash-blink { 50% { opacity: 0; } }
+      @keyframes splash-scan { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .splash *, .splash *::after { animation: none !important; } }
+    </style>
   </head>
   <body>
-    <!-- Shown until React renders, so slow connections never see an empty black page. -->
-    <div id="root"><div style="min-height:100vh;display:grid;place-items:center;background:#050607;color:#E6EAED;font:700 clamp(28px,6vw,64px)/1 system-ui,sans-serif;letter-spacing:-.03em;text-transform:uppercase">Joaquim Köster</div></div>
+    <div id="root">
+      <div class="splash" role="status" aria-label="Loading">
+        <div class="splash-box">
+          <p class="splash-name">Joaquim Köster</p>
+          <p class="splash-line">&gt; loading</p>
+          <div class="splash-bar"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
