@@ -17,7 +17,7 @@ export default function Skills({ t }) {
               <ul className="skills-list" role="list">
                 {group.items.map((skill) => (
                   <li key={skill.id} data-skill={skill.id}>
-                    <img className="skill-icon" src={skill.icon} alt="" width="60" height="60" />
+                    <img className="skill-icon" src={skill.icon} alt="" width="60" height="60" loading="lazy" decoding="async" />
                     <span>{skill.name}</span>
                   </li>
                 ))}

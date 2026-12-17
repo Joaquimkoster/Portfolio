@@ -11,7 +11,7 @@ function ProjectCard({ project, index, t }) {
     <article className="project-card reveal" style={{ '--d': `${index * 0.15}s` }}>
       {project.image ? (
         <div className="project-image">
-          <img src={project.image} alt={project.alt} />
+          <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
         </div>
       ) : project.logo ? (
         <div className="project-image project-image-logo">
